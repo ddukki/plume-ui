@@ -1,0 +1,13 @@
+{
+  "name": "plume-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "sass"
+  ],
+  "exports": {
+    "./sass": "./sass/_index.scss",
+    "./sass/*": "./sass/*"
+  }
+}

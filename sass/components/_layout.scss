@@ -1,0 +1,443 @@
+@use '../tokens' as *;
+
+// ============================================
+// Page Content — standard page container spacing
+// ============================================
+.page-content {
+    margin-top: $du-space-lg;
+}
+
+// ============================================
+// Form Card — sectioned form container
+// ============================================
+.form-card {
+    background: color('leather-mid');
+    border: 2px solid color('gold-dark');
+    border-radius: $du-radius-lg;
+    overflow: hidden;
+    height: 100%;
+
+    &__header {
+        padding: $du-space-md $du-space-lg;
+        border-bottom: 1px solid color('border');
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__header-title {
+        font-family: var(--du-font-serif);
+        font-size: $du-font-size-md;
+        color: color('text');
+    }
+
+    &__body {
+        padding: $du-space-lg;
+    }
+}
+
+// ============================================
+// Form Grid — 2-column responsive form layout
+// ============================================
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $du-space-md $du-space-lg;
+
+    &--single {
+        grid-template-columns: 1fr;
+    }
+
+    &__full {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 640px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+// ============================================
+// Form Group — label + input + hint/error
+// ============================================
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: $du-space-xs;
+
+    &__label {
+        font-size: $du-font-size-xs;
+        font-weight: $du-font-weight-semibold;
+        color: color('gold');
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    &__required::after {
+        content: ' *';
+        color: color('danger');
+    }
+
+    &__hint {
+        font-size: $du-font-size-xs;
+        color: color('text-muted');
+    }
+
+    &__error {
+        font-size: $du-font-size-xs;
+        color: color('danger');
+    }
+}
+
+// ============================================
+// Split Layout — main + sidebar
+// ============================================
+.split-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: $du-space-lg;
+    align-items: stretch;
+}
+
+@media (max-width: 768px) {
+    .split-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+// ============================================
+// Sidebar Card — sticky metadata sidebar
+// ============================================
+.sidebar-card {
+    background: color('leather-mid');
+    border: 2px solid color('gold-dark');
+    border-radius: $du-radius-lg;
+    padding: $du-space-lg;
+    position: sticky;
+    top: $du-space-lg;
+    height: 100%;
+
+    &__title {
+        font-family: var(--du-font-serif);
+        font-size: $du-font-size-sm;
+        color: color('gold');
+        margin-bottom: $du-space-md;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    &__item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: $du-space-sm 0;
+        border-bottom: 1px solid color('border');
+        font-size: $du-font-size-sm;
+
+        &:last-child {
+            border-bottom: none;
+        }
+    }
+
+    &__hint {
+        font-size: $du-font-size-sm;
+        color: color('text-muted');
+        margin-bottom: $du-space-sm;
+    }
+
+    &__badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $du-space-sm;
+        margin-bottom: $du-space-sm;
+    }
+
+    &__search-btn {
+        width: 100%;
+        margin-bottom: $du-space-sm;
+    }
+
+    &__list {
+        max-height: 200px;
+        overflow-y: auto;
+    }
+
+    &__table {
+        font-size: $du-font-size-xs;
+    }
+}
+
+// ============================================
+// Detail Page — show page header
+// ============================================
+.detail-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: $du-space-lg;
+    gap: $du-space-md;
+}
+
+.detail-title {
+    font-family: var(--du-font-serif);
+    font-size: $du-font-size-3xl;
+    color: color('text');
+}
+
+.detail-meta {
+    display: flex;
+    gap: $du-space-md;
+    margin-top: $du-space-xs;
+    font-size: $du-font-size-sm;
+    color: color('text-muted');
+    flex-wrap: wrap;
+
+    span {
+        display: flex;
+        align-items: center;
+        gap: $du-space-xs;
+    }
+}
+
+// ============================================
+// Detail Section — grouped content blocks
+// ============================================
+.detail-section {
+    background: color('leather-mid');
+    border: 2px solid color('gold-dark');
+    border-radius: $du-radius-lg;
+    margin-bottom: $du-space-lg;
+
+    &__header {
+        padding: $du-space-md $du-space-lg;
+        border-bottom: 1px solid color('border');
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__title {
+        font-family: var(--du-font-serif);
+        font-size: $du-font-size-md;
+        color: color('gold');
+    }
+
+    &__body {
+        padding: $du-space-lg;
+    }
+}
+
+// ============================================
+// Detail Grid — 2-column field layout
+// ============================================
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $du-space-md $du-space-lg;
+
+    &__full {
+        grid-column: 1 / -1;
+    }
+}
+
+.detail-actions {
+    display: flex;
+    gap: $du-space-sm;
+    align-items: center;
+}
+
+.detail-field {
+    &__label {
+        font-size: $du-font-size-xs;
+        font-weight: $du-font-weight-semibold;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: color('text-muted');
+        margin-bottom: $du-space-xs;
+    }
+
+    &__value {
+        font-size: $du-font-size-md;
+    }
+}
+
+// ============================================
+// Index Header — page title + search + actions
+// ============================================
+.index-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $du-space-lg;
+    gap: $du-space-md;
+    flex-wrap: wrap;
+}
+
+.index-header__title {
+    font-family: var(--du-font-serif);
+    font-size: $du-font-size-2xl;
+}
+
+.index-header__subtitle {
+    font-size: $du-font-size-sm;
+    color: color('text-muted');
+    margin-top: $du-space-xs;
+}
+
+.index-search {
+    display: flex;
+    gap: $du-space-sm;
+
+    .form-input {
+        max-width: 280px;
+    }
+}
+
+// ============================================
+// Page Title — centered page header
+// ============================================
+.page-title {
+    font-family: var(--du-font-serif);
+    font-size: $du-font-size-2xl;
+    color: color('gold');
+    text-align: center;
+    margin-bottom: $du-space-lg;
+}
+
+// ============================================
+// Form Actions — bottom of form
+// ============================================
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: $du-space-sm;
+    margin-top: $du-space-lg;
+    padding-top: $du-space-lg;
+    border-top: 1px solid color('border');
+
+    &--right {
+        justify-content: flex-end;
+    }
+
+    &--center {
+        justify-content: center;
+    }
+}
+
+// ============================================
+// Tag — small label chip
+// ============================================
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: $du-space-xs;
+    padding: $du-space-xs $du-space-sm;
+    background: rgba(201, 168, 76, 0.12);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    border-radius: 999px;
+    font-size: $du-font-size-xs;
+    color: color('gold');
+    font-weight: $du-font-weight-semibold;
+}
+
+// ============================================
+// Shelf Grid — card grid for shelves
+// ============================================
+.shelf-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: $du-space-md;
+}
+
+// ============================================
+// Progress Tracker — 2-column reading layout
+// ============================================
+.progress-tracker {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $du-space-lg;
+}
+
+@media (max-width: 768px) {
+    .progress-tracker {
+        grid-template-columns: 1fr;
+    }
+}
+
+.progress-tracker__range {
+    display: flex;
+    align-items: center;
+    gap: $du-space-sm;
+    margin-bottom: $du-space-lg;
+}
+
+.progress-tracker__range-bar {
+    flex: 1;
+}
+
+// ============================================
+// Quote List — compact card list
+// ============================================
+.quote-list {
+    &__item {
+        margin-bottom: $du-space-sm;
+    }
+
+    &__text {
+        padding: $du-space-sm;
+    }
+
+    &__meta {
+        display: flex;
+        gap: $du-space-sm;
+        margin-top: $du-space-xs;
+    }
+}
+
+.quote-form {
+    margin-top: $du-space-md;
+    padding-top: $du-space-md;
+    border-top: 1px solid color('border');
+}
+
+// ============================================
+// Edition Row — inline grid for edition list
+// ============================================
+.edition-row {
+    display: grid;
+    grid-template-columns: 3fr 2fr 2fr 3fr 2fr;
+    gap: 0;
+    padding: $du-space-sm 0;
+    border-bottom: 1px solid color('border');
+    align-items: center;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: $du-space-sm;
+    }
+}
+
+.edition-row__header {
+    @extend .edition-row;
+    font-size: $du-font-size-xs;
+    font-weight: $du-font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: color('text-muted');
+}
+
+// ============================================
+// Shelve Controls — inline shelf assignment
+// ============================================
+.shelve-controls {
+    display: flex;
+    gap: $du-space-sm;
+    margin-bottom: $du-space-sm;
+    align-items: center;
+}
+
+.shelve-controls__select {
+    flex: 1;
+}

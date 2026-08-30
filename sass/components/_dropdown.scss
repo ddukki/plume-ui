@@ -1,0 +1,89 @@
+@use '../tokens' as *;
+@use '../primitives/texture' as *;
+
+.dropdown {
+    position: relative;
+    display: inline-flex;
+}
+
+.dropdown__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: $du-space-xs;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &::after {
+        content: '';
+        display: inline-block;
+        width: 0;
+        height: 0;
+        border-left: 4px solid transparent;
+        border-right: 4px solid transparent;
+        border-top: 5px solid currentColor;
+        margin-left: $du-space-xs;
+        transition: transform $du-transition-fast;
+    }
+
+    .dropdown--open &::after {
+        transform: rotate(180deg);
+    }
+}
+
+.dropdown__menu {
+    position: absolute;
+    top: 100%;
+    margin-top: $du-space-xs;
+    min-width: 180px;
+    @include leather-texture(color('leather-mid'));
+    border: 1px solid color('border');
+    border-radius: $du-radius-md;
+    @include raised-surface;
+    padding: $du-space-xs 0;
+    z-index: $du-z-dropdown;
+
+    &--right {
+        right: 0;
+        left: auto;
+    }
+
+    &--center {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+.dropdown__item {
+    display: flex;
+    align-items: center;
+    gap: $du-space-sm;
+    padding: $du-space-sm $du-space-md;
+    font-size: $du-font-size-sm;
+    color: color('text');
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background $du-transition-fast, color $du-transition-fast;
+
+    &:hover {
+        background: rgba(201, 168, 76, 0.1);
+        color: color('gold');
+        text-decoration: none;
+    }
+
+    &:active {
+        background: rgba(201, 168, 76, 0.2);
+    }
+
+    &--disabled {
+        opacity: 0.4;
+        pointer-events: none;
+        cursor: default;
+    }
+}
+
+.dropdown__divider {
+    height: 1px;
+    background: color('border');
+    margin: $du-space-xs 0;
+}

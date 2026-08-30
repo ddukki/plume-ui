@@ -1,0 +1,118 @@
+@use '../tokens' as *;
+@use 'sass:color';
+@use '../primitives/texture' as *;
+
+.card {
+    @include leather-texture(color('leather-mid'));
+    border: 2px solid color('gold-dark');
+    border-radius: $du-radius-lg;
+    @include raised-surface;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow:
+        0 2px 8px rgba(0,0,0,0.4),
+        0 1px 2px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(201, 168, 76, 0.1),
+        0 0 0 1px rgba(201, 168, 76, 0.15);
+}
+
+.card__header {
+    padding: $du-space-md $du-space-lg;
+    border-bottom: 1px solid color('border');
+    display: flex;
+    align-items: center;
+    font-family: var(--du-font-serif);
+    justify-content: space-between;
+    gap: $du-space-sm;
+    @include embossed-text(color('gold'));
+    font-weight: $du-font-weight-semibold;
+}
+
+.card__body {
+    padding: $du-space-lg;
+    flex: 1 1 auto;
+    color: color('text');
+}
+
+.card__footer {
+    padding: $du-space-md $du-space-lg;
+    border-top: 1px solid color('border');
+    display: flex;
+    align-items: center;
+    gap: $du-space-sm;
+}
+
+// Clickable card
+.card--clickable,
+a > .card {
+    cursor: pointer;
+    transition: box-shadow $du-transition-fast, transform $du-transition-fast;
+
+    &:hover {
+        box-shadow: $shadow-card-hover;
+    }
+}
+
+// Card with image
+.card--has-image-top {
+    flex-direction: column;
+}
+
+.card--has-image-bottom {
+    flex-direction: column-reverse;
+}
+
+.card--has-image-left {
+    flex-direction: row;
+
+    .card__img {
+        width: 200px;
+        flex-shrink: 0;
+    }
+
+    @media (max-width: 767px) {
+        flex-direction: column;
+
+        .card__img {
+            width: 100%;
+        }
+    }
+}
+
+.card--has-image-right {
+    flex-direction: row-reverse;
+
+    .card__img {
+        width: 200px;
+        flex-shrink: 0;
+    }
+
+    @media (max-width: 767px) {
+        flex-direction: column;
+
+        .card__img {
+            width: 100%;
+        }
+    }
+}
+
+.card__img {
+    width: 100%;
+    object-fit: cover;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+}
+
+// Compact
+.card--compact {
+    .card__header { padding: $du-space-sm $du-space-md; }
+    .card__body { padding: $du-space-md; }
+    .card__footer { padding: $du-space-sm $du-space-md; }
+}

@@ -1,0 +1,8 @@
+// plume-ui — Sass component library entry
+// Consumer picks a theme explicitly:
+//   @use 'plume-ui/sass' as *;
+//   @use 'plume-ui/sass/themes/quackdown-light';
+
+@forward 'tokens';
+@forward 'primitives';
+@forward 'components';

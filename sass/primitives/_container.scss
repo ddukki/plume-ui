@@ -1,0 +1,26 @@
+@use '../tokens' as *;
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: $du-space-lg;
+    padding-right: $du-space-lg;
+
+    &--fluid {
+        max-width: none;
+    }
+
+    &--sm {
+        max-width: 640px;
+    }
+
+    &--md {
+        max-width: 768px;
+    }
+
+    &--lg {
+        max-width: 1024px;
+    }
+}

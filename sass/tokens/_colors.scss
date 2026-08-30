@@ -1,0 +1,4 @@
+// Color token function — resolves to CSS custom property
+@function color($name) {
+  @return var(--du-color-#{$name});
+}

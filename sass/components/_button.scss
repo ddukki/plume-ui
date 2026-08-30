@@ -1,0 +1,142 @@
+@use '../tokens' as *;
+@use 'sass:color';
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $du-space-xs;
+    padding: $du-space-sm $du-space-md;
+    font-size: $du-font-size-sm;
+    font-weight: $du-font-weight-medium;
+    line-height: $du-line-height-tight;
+    border-radius: $du-radius-md;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all $du-transition-fast;
+    text-decoration: none;
+    white-space: nowrap;
+    user-select: none;
+
+    &:hover {
+        text-decoration: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid color('gold');
+        outline-offset: 2px;
+    }
+
+    &:disabled,
+    &.btn--disabled {
+        opacity: 0.5;
+        pointer-events: none;
+        cursor: default;
+    }
+
+    // Variants
+    &--primary {
+        background: var(--du-color-primary-gradient);
+        color: color('leather-dark');
+        border-color: color('gold-dark');
+        font-weight: $du-font-weight-semibold;
+
+        &:hover:not(:disabled) {
+            background: var(--du-color-primary-gradient-hover);
+            box-shadow: 0 0 12px rgba(201, 168, 76, 0.4);
+        }
+    }
+
+    &--secondary {
+        background: color('secondary');
+        color: color('white');
+        border-color: color('secondary');
+
+        &:hover:not(:disabled) {
+            background: color('secondary-hover');
+        }
+    }
+
+    &--danger {
+        background: color('danger');
+        color: color('white');
+        border-color: color('danger');
+
+        &:hover:not(:disabled) {
+            background: color('danger-dark');
+            border-color: color('danger-dark');
+        }
+    }
+
+    &--link {
+        background: none;
+        color: color('gold');
+        border-color: transparent;
+        padding: 0;
+
+        &:hover:not(:disabled) {
+            text-decoration: underline;
+            background: none;
+            color: color('gold-light');
+        }
+    }
+
+    // Sizes
+    &--sm { padding: $du-space-xs $du-space-sm; font-size: $du-font-size-xs; }
+    &--lg { padding: $du-space-md $du-space-lg; font-size: $du-font-size-md; }
+
+    // Block
+    &--block { width: 100%; }
+
+    // Active/toggle state
+    &--active,
+    &[aria-pressed="true"] {
+        background: color('gold-dark');
+        color: color('white');
+        border-color: color('gold-dark');
+    }
+
+    // Outline variants
+    &--outline-primary {
+        background: transparent;
+        color: color('gold');
+        border-color: color('gold');
+
+        &:hover:not(:disabled) {
+            background: color('gold');
+            color: color('leather-dark');
+        }
+    }
+
+    &--outline-secondary {
+        background: transparent;
+        color: color('text');
+        border-color: color('border');
+
+        &:hover:not(:disabled) {
+            background: color('leather-light');
+            border-color: color('gold-dark');
+        }
+    }
+}
+
+// Button group
+.btn-group {
+    display: inline-flex;
+
+    .btn {
+        border-radius: 0;
+
+        &:first-child {
+            border-radius: $du-radius-md 0 0 $du-radius-md;
+        }
+
+        &:last-child {
+            border-radius: 0 $du-radius-md $du-radius-md 0;
+        }
+
+        &:not(:first-child) {
+            margin-left: -#{$border-width-thin};
+        }
+    }
+}

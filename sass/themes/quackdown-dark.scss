@@ -1,0 +1,105 @@
+// plume-ui QuackDown Dark theme
+// Maps plume-ui token keys → Spec 013 Color Tokens (Dark) + Syntax Palette (Dark)
+//
+// Key mapping:
+//   Spec 013            plume-ui key
+//   ─────────────────   ─────────────
+//   --bg-canvas         bg
+//   --bg-surface        bg-alt
+//   --bg-elevated       white
+//   --bg-hover          bg-hover
+//   --ink               text
+//   --ink-secondary     text-muted
+//   --ink-muted         grey-light
+//   --ink-ghost         grey-mid
+//   --accent            primary (terracotta)
+//   --agent             success (sage green)
+//   (gradient)          primary-gradient, primary-gradient-hover
+//   (fonts)             font-body (Inter), font-serif (Newsreader), font-mono (JetBrains Mono)
+
+@use 'sass:string';
+@use '../tokens/theme' as *;
+
+$font-body: string.unquote("'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif");
+$font-serif: string.unquote("'Newsreader', Georgia, 'Times New Roman', serif");
+$font-mono: string.unquote("'JetBrains Mono', 'SF Mono', 'Consolas', monospace");
+
+$theme: (
+  // Backgrounds
+  bg: #181614,
+  'bg-alt': #201E1B,
+  'bg-hover': #2E2B28,
+
+  // Ink hierarchy
+  text: #E4E0DB,
+  'text-secondary': #A8A29E,
+  'text-muted': #706A63,
+  'text-ghost': #4A4540,
+  'text-faded': rgba(228, 224, 219, 0.7),
+
+  // Accents
+  primary: #D4896A,
+  'primary-hover': #E09A7C,
+  'primary-light': #2E1E18,
+  agent: #8BAF8F,
+
+  // Semantic
+  success: #6E9B72,
+  'success-light': #1A2E1F,
+  'success-bright': #8EBB92,
+  danger: #C05050,
+  'danger-light': #2E1212,
+  'danger-bright': #E07070,
+  'danger-dark': #A04040,
+  warning: #C8960B,
+  'warning-light': #2E2208,
+  'warning-bright': #E8B62B,
+  info: #4A8BAC,
+  'info-light': #0F1E28,
+  'info-bright': #6AABCC,
+
+  // Borders
+  border: #3D3A36,
+  'border-dark': #55524E,
+
+  // Surfaces
+  white: #282522,
+  'leather-dark': #201E1B,
+  'leather-dark-darker': #1C1A17,
+  'leather-mid': #282522,
+  'leather-light': #2E2B28,
+
+  // Greys (mapped to ink hierarchy)
+  'grey-light': #4A4540,
+  'grey-mid': #706A63,
+  'grey-dark': #A8A29E,
+
+  // Gold (mapped to accent)
+  gold: #D4896A,
+  'gold-light': #E0AA7A,
+  'gold-dark': #B07A5A,
+
+  // Table hover
+  'bg-alt-hover': #262320,
+  'bg-alt-hover-dark': #221F1C,
+
+  // Gradients — dark mode variants
+  'primary-gradient': string.unquote("linear-gradient(135deg, #D4896A, #E0AA7A, #D4896A)"),
+  'primary-gradient-hover': string.unquote("linear-gradient(135deg, #E0AA7A, #ECBB8A, #E0AA7A)"),
+
+  // Syntax palette (dark)
+  'syn-bold': #C9A96E,
+  'syn-italic': #C4A6D8,
+  'syn-link': #7EC48A,
+  'syn-code': #E09A7C,
+  'syn-quote': #D4B86A,
+  'syn-list': #8AB4D8,
+  'syn-image': #9AB0C4,
+
+  // Fonts
+  'font-body': $font-body,
+  'font-serif': $font-serif,
+  'font-mono': $font-mono,
+);
+
+@include theme($theme);

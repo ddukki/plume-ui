@@ -1,0 +1,76 @@
+@use '../tokens' as *;
+@use 'sass:color';
+
+.alert {
+    display: flex;
+    align-items: flex-start;
+    gap: $du-space-sm;
+    padding: $du-space-md $du-space-lg;
+    border-radius: $du-radius-md;
+    font-size: $du-font-size-sm;
+    line-height: $du-line-height-normal;
+    border: 1px solid;
+
+    &--success {
+        background: color('success-light');
+        color: color('success-bright');
+        border-color: color('success');
+    }
+
+    &--danger {
+        background: color('danger-light');
+        color: color('danger-bright');
+        border-color: color('danger');
+    }
+
+    &--warning {
+        background: color('warning-light');
+        color: color('warning-bright');
+        border-color: color('warning');
+    }
+
+    &--info {
+        background: color('info-light');
+        color: color('info-bright');
+        border-color: color('info');
+    }
+}
+
+.alert__dismiss {
+    margin-left: auto;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: none;
+    background: color('bg');
+    cursor: pointer;
+    color: color('text');
+    font-size: 1.1rem;
+    line-height: 1;
+    border-radius: $du-radius-sm;
+
+    &:hover {
+        background: color('bg-alt');
+    }
+
+    &:focus-visible {
+        outline: 2px solid color('primary');
+        outline-offset: 2px;
+    }
+}
+
+.alert--toast {
+    position: fixed;
+    z-index: $du-z-toast;
+    min-width: 280px;
+    max-width: 420px;
+    box-shadow: $shadow-lg;
+
+    &-br { bottom: $du-space-lg; right: $du-space-lg; }
+    &-bl { bottom: $du-space-lg; left: $du-space-lg; }
+    &-tr { top: $du-space-lg; right: $du-space-lg; }
+    &-tl { top: $du-space-lg; left: $du-space-lg; }
+}

@@ -1,0 +1,35 @@
+// Theme mixin — takes a flat SCSS map of theme data and emits CSS custom properties.
+// Colors: key "bg" → --du-color-bg
+// Fonts: key "font-body" → --du-font-body
+// Gradients: values containing "gradient(" are wrapped automatically.
+
+@use 'sass:map';
+@use 'sass:meta';
+@use 'sass:string';
+
+// Force key to string to avoid Sass interpreting "gold"/"white" as colors
+@function du-css-prop($key) {
+  @return '--du-color-' + #{meta.inspect($key)};
+}
+
+@mixin theme($theme) {
+  :root {
+    @each $key, $value in $theme {
+      @if meta.type-of($value) == 'string' and string.index($value, 'gradient(') {
+        #{du-css-prop($key)}: #{gradient($value)};
+      } @else {
+        #{du-css-prop($key)}: #{$value};
+      }
+    }
+  }
+
+  [data-theme='dark'] {
+    @each $key, $value in $theme {
+      @if meta.type-of($value) == 'string' and string.index($value, 'gradient(') {
+        #{du-css-prop($key)}: #{gradient($value)};
+      } @else {
+        #{du-css-prop($key)}: #{$value};
+      }
+    }
+  }
+}

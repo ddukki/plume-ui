@@ -1,0 +1,79 @@
+// plume-ui Library theme
+// Colors from Library's original tokens/_colors.scss
+// Fonts: Quicksand (body), Zilla Slab (headings)
+
+@use 'sass:string';
+@use '../tokens/theme' as *;
+
+$font-body: string.unquote("'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif");
+$font-serif: string.unquote("'Zilla Slab', Georgia, 'Times New Roman', serif");
+$font-mono: string.unquote("'SF Mono', 'Consolas', 'Liberation Mono', monospace");
+
+$theme: (
+  // Greys
+  grey-light: #6b6b6b,
+  grey-mid: #4a4a4a,
+  grey-dark: #2a2a2a,
+
+  // Primary (gold / mallard beak)
+  primary: #c9a84c,
+  primary-hover: #b8963f,
+  primary-light: #2a2010,
+
+  secondary: #5a5a5a,
+  secondary-hover: #4a4a4a,
+
+  success: #4a7c59,
+  'success-light': #1a2e1f,
+  'success-bright': #6a9c79,
+
+  danger: #8b3030,
+  'danger-light': #2e1212,
+  'danger-bright': #ab5050,
+  'danger-dark': #7b2020,
+
+  warning: #b8860b,
+  'warning-light': #2e2208,
+  'warning-bright': #d8a62b,
+
+  info: #3a6b8c,
+  'info-light': #0f1e28,
+  'info-bright': #5a8bac,
+
+  text: #f5e6c8,
+  'text-muted': #8a8a8a,
+  'text-faded': rgba(245, 230, 200, 0.7),
+
+  white: #faf6ef,
+
+  // Backgrounds
+  bg: #1a1410,
+  'bg-alt': #241c16,
+  'bg-alt-hover': #201912,
+  'bg-alt-hover-dark': #1e1710,
+
+  // Borders
+  border: #3d3d3d,
+  'border-dark': #555555,
+
+  // Surface colors (green instead of red)
+  'leather-dark': #0d1f12,
+  'leather-dark-darker': #0a1a0e,
+  'leather-mid': #1a3220,
+  'leather-light': #294530,
+
+  gold: #c9a84c,
+  'gold-light': #e8d48b,
+  'gold-dark': #8a6e2f,
+
+  // Gradients (tokenized from hardcoded hex)
+  'primary-gradient': string.unquote("linear-gradient(135deg, #bf9e45, #d4b255, #bf9e45)"),
+  'primary-gradient-hover': string.unquote("linear-gradient(135deg, #c9a84c, #dcc06a, #c9a84c)"),
+
+  // Fonts
+  'font-body': $font-body,
+  'font-serif': $font-serif,
+  'font-mono': $font-mono,
+);
+
+@include theme($theme);

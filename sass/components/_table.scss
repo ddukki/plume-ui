@@ -1,0 +1,121 @@
+@use '../tokens' as *;
+@use 'sass:color';
+
+.table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: $du-font-size-sm;
+
+    th, td {
+        padding: $du-space-sm $du-space-md;
+        text-align: left;
+        border-bottom: $border-width-thin solid color('border');
+        vertical-align: middle;
+    }
+
+    th {
+        font-weight: $du-font-weight-semibold;
+        color: color('gold');
+        white-space: nowrap;
+        background: rgba(201, 168, 76, 0.1);
+    }
+
+    td {
+        color: color('text');
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    // Striped
+    &--striped tbody tr:nth-child(even) td {
+        background: color('bg-alt');
+    }
+
+    // Hover
+    &--hover tbody tr:hover td {
+        background: color('bg-alt-hover');
+    }
+
+    // Compact
+    &--compact th,
+    &--compact td {
+        padding: $du-space-xs $du-space-sm;
+    }
+}
+
+// Sortable header
+.table__th--sortable {
+    cursor: pointer;
+    user-select: none;
+    transition: background $du-transition-fast;
+
+    &:hover {
+        background: color('bg-alt-hover-dark');
+    }
+
+    &::after {
+        content: '';
+        display: inline-block;
+        width: 0;
+        height: 0;
+        margin-left: $du-space-xs;
+        vertical-align: middle;
+        border-left: 4px solid transparent;
+        border-right: 4px solid transparent;
+        border-top: 5px solid color('text-muted');
+    }
+}
+
+// Sticky header
+.table--sticky-header th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+// Data table — modern table layout
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th {
+        font-size: $du-font-size-xs;
+        font-weight: $du-font-weight-semibold;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: color('gold');
+        text-align: left;
+        padding: $du-space-md $du-space-lg;
+        background: rgba(201, 168, 76, 0.08);
+        border-bottom: 2px solid color('gold-dark');
+    }
+
+    td {
+        padding: $du-space-md $du-space-lg;
+        border-bottom: 1px solid color('border');
+        font-size: $du-font-size-sm;
+    }
+
+    tr:hover td {
+        background: rgba(255, 255, 255, 0.02);
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+}
+
+// Empty state
+.table__empty {
+    text-align: center;
+    padding: $du-space-xl $du-space-lg;
+    color: color('text-muted');
+    font-size: $du-font-size-sm;
+}

@@ -1,0 +1,82 @@
+@use '../tokens' as *;
+@use 'texture' as *;
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--du-font-body);
+    font-weight: $du-font-weight-semibold;
+    font-size: $du-font-size-md;
+    line-height: $du-line-height-normal;
+    color: color('text');
+    @include leather-texture(color('bg'));
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1, .heading--1 { font-family: var(--du-font-serif); font-size: $du-font-size-3xl; font-weight: $du-font-weight-bold; line-height: $du-line-height-tight; }
+h2, .heading--2 { font-family: var(--du-font-serif); font-size: $du-font-size-2xl; font-weight: $du-font-weight-semibold; line-height: $du-line-height-tight; }
+h3, .heading--3 { font-family: var(--du-font-serif); font-size: $du-font-size-xl; font-weight: $du-font-weight-semibold; line-height: $du-line-height-tight; }
+h4, .heading--4 { font-family: var(--du-font-serif); font-size: $du-font-size-lg; font-weight: $du-font-weight-semibold; line-height: $du-line-height-tight; }
+h5, .heading--5 { font-size: $du-font-size-md; font-weight: $du-font-weight-semibold; line-height: $du-line-height-tight; }
+h6, .heading--6 { font-size: $du-font-size-sm; font-weight: $du-font-weight-semibold; line-height: $du-line-height-tight; }
+
+.display { font-family: var(--du-font-serif); font-size: $du-font-size-display; font-weight: $du-font-weight-bold; line-height: $du-line-height-tight; }
+.display--lg { font-family: var(--du-font-serif); font-size: $du-font-size-display-lg; font-weight: $du-font-weight-bold; line-height: $du-line-height-tight; }
+
+.body { font-size: $du-font-size-md; line-height: $du-line-height-relaxed; }
+.body--sm { font-size: $du-font-size-sm; }
+.body--lg { font-size: $du-font-size-lg; }
+
+.caption { font-size: $du-font-size-xs; color: color('text-muted'); }
+.small { font-size: $du-font-size-sm; }
+
+.text--center { text-align: center; }
+.text--right { text-align: right; }
+.text--left { text-align: left; }
+.text--muted { color: color('text-muted'); }
+.text--danger { color: color('danger'); }
+.text--success { color: color('success'); }
+.text--primary { color: color('primary'); }
+
+.font--normal { font-weight: $du-font-weight-normal; }
+.font--medium { font-weight: $du-font-weight-medium; }
+.font--semibold { font-weight: $du-font-weight-semibold; }
+.font--bold { font-weight: $du-font-weight-bold; }
+
+// ============================================
+// Custom Scrollbar — leather theme
+// ============================================
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: color('leather-dark');
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: color('gold-dark');
+    border-radius: 4px;
+
+    &:hover {
+        background: color('gold');
+    }
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: color('gold-dark') color('leather-dark');
+}
