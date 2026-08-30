@@ -7,8 +7,20 @@
 @use 'sass:meta';
 @use 'sass:string';
 
-// Force key to string to avoid Sass interpreting "gold"/"white" as colors
+// Emit a CSS custom-property name from a map key.
+// Font keys (font-body, font-serif, font-mono) → --du-font-*
+// Everything else → --du-color-*
 @function du-css-prop($key) {
+  // meta.inspect($key) wraps quoted strings in literal quote chars.
+  // For strings: use string.unquote to strip them.
+  // For non-strings (color keywords like "white"): meta.inspect is safe as-is.
+  @if meta.type-of($key) == 'string' {
+    $name: string.unquote($key);
+    @if string.index($name, 'font-') == 1 {
+      @return '--du-font-' + #{string.slice($name, 6)};
+    }
+    @return '--du-color-' + #{$name};
+  }
   @return '--du-color-' + #{meta.inspect($key)};
 }
 
